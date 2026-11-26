@@ -3743,6 +3743,64 @@
           ],
           "title": "Payments funnel cumulative (custom)",
           "type": "timeseries"
+        },
+        {
+          "id": 104,
+          "type": "timeseries",
+          "title": "Payment retry calls",
+          "description": "Cumulative number of retry HTTP calls since the shop started, by account.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 9
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "targets": [
+            {
+              "expr": "sum by (account) (payment_retry_calls_total)",
+              "legendFormat": "{{account}}",
+              "refId": "A"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "type": "timeseries",
+          "title": "Payment provider timeouts",
+          "description": "Cumulative number of HTTP 408 responses from the payment provider, by account.",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 9
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "targets": [
+            {
+              "expr": "sum by (account) (payment_provider_timeouts_total)",
+              "legendFormat": "{{account}}",
+              "refId": "A"
+            }
+          ]
         }
       ]
     }
