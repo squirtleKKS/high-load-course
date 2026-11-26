@@ -52,9 +52,10 @@ class PaymentExternalSystemAdapterImpl(
     ).toInt()
     private val queueCapacity = 512
     private val pollTimeoutMs = 50L
-    private val providerTimeout = requestAverageProcessingTime.plusMillis(100)
+    private val providerTimeout = maxOf(Duration.ofMillis(1300), requestAverageProcessingTime.plusMillis(100))
     private val retryBackoffMs = 100L
-    private val minEmissionGapMs = 1000L / rateLimitPerSec + 25L
+    private val emissionIntervalMs = 1000L / rateLimitPerSec
+    private val minEmissionGapMs = emissionIntervalMs + (emissionIntervalMs / 4).coerceIn(1, 25)
 
     private val retryCalls = meterRegistry.counter("payment_retry_calls", "account", accountName)
     private val providerTimeouts = meterRegistry.counter("payment_provider_timeouts", "account", accountName)
